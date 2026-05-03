@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { RootState } from '../store';
+import type { RootState } from '../store';
 import { logout } from '../store/slices/authSlice';
 import { LogOut, Package, LayoutDashboard, Settings } from 'lucide-react';
 

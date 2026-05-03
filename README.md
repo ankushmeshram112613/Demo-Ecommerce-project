@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# Redux Product Management Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A professional React application integrated with Redux Toolkit for state management, featuring user authentication and product CRUD operations using the DummyJSON API.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Authentication**: Secure login/register flow using JWT tokens stored in localStorage.
+- **State Management**: Redux Toolkit for global state (Auth & Products).
+- **Product List**: Dynamic table fetching data from DummyJSON.
+- **CRUD Operations**: Dedicated page to Create, Read, Update, and Delete products with optimistic UI updates.
+- **Clean UI**: Minimalist, professional design using vanilla CSS with a custom design system.
+- **Protected Routes**: Navigation guards ensuring only authenticated users can access management features.
 
-## React Compiler
+## 🛠️ Implementation Choices
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Vite + TypeScript
+Chosen for fast development cycles and type safety, which is crucial for maintaining data integrity between the API and the UI components.
 
-## Expanding the ESLint configuration
+### 2. Redux Toolkit (RTK)
+The industry standard for state management in React. I used `createAsyncThunk` for handling asynchronous API calls and `createSlice` for organized, modular reducer logic. This ensures a "single source of truth" for the application state.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 3. Axios for API Calls
+Implemented a centralized Axios client with request interceptors to automatically attach the JWT token to outgoing requests, simplifying API interaction across the app.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 4. Vanilla CSS Design System
+Instead of a heavy UI library, I used Vanilla CSS with CSS Variables. This keeps the bundle size small while allowing for a custom, "simple and plane" yet premium-feeling UI that is fully responsive.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🧠 Challenges Faced
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Mock API Persistence**: DummyJSON's CRUD operations are simulated (the API returns the modified object but doesn't persist it in their database). I handled this by ensuring the Redux state is updated locally after a "successful" API call so the UI reflects the changes.
+- **Token Management**: Ensuring the app remains authenticated on page refresh by initializing the Redux state from `localStorage`.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📈 Potential Improvements
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Pagination & Search**: Adding server-side pagination and search functionality for the product list.
+- **Form Validation**: Implementing `React Hook Form` or `Zod` for more robust client-side validation.
+- **Toast Notifications**: Adding a notification system (like `react-hot-toast`) for better user feedback on CRUD actions.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🏃 How to Run
+
+1. Clone the repository.
+2. Run `npm install` to install dependencies.
+3. Run `npm run dev` to start the development server.
+4. Login using the demo credentials provided on the login page.

@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../store';
+import type { AppDispatch, RootState } from '../store';
 import { fetchProducts, addProduct, updateProduct, deleteProduct } from '../store/slices/productSlice';
-import { Plus, Edit2, Trash2, X, Save } from 'lucide-react';
-import { Product } from '../types';
+import { Plus, Edit2, Trash2, X, Save, Database } from 'lucide-react';
+import type { Product } from '../types';
 
 const ManageProducts: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { products, loading } = useSelector((state: RootState) => state.products);
+  const { products, loading, total } = useSelector((state: RootState) => state.products);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   
@@ -57,8 +57,11 @@ const ManageProducts: React.FC = () => {
     }
   };
 
+  if (loading && products.length === 0) return <div className="container">Loading...</div>;
+
   return (
     <div className="container">
+      {/* Header */}
       <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700 }}>Inventory Management</h1>
@@ -67,6 +70,26 @@ const ManageProducts: React.FC = () => {
         <button className="primary" onClick={() => handleOpenModal()} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <Plus size={18} /> Add Product
         </button>
+      </div>
+
+      {/* Total Records Stat — Step 5 requirement */}
+      <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem' }}>
+        <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem 1.5rem' }}>
+          <Database size={28} color="var(--primary)" />
+          <div>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Records</p>
+            <p style={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1 }}>{total}</p>
+          </div>
+        </div>
+        <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem 1.5rem' }}>
+          <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ color: '#16a34a', fontWeight: 700, fontSize: '0.875rem' }}>{products.length}</span>
+          </div>
+          <div>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Loaded</p>
+            <p style={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1 }}>{products.length}</p>
+          </div>
+        </div>
       </div>
 
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>

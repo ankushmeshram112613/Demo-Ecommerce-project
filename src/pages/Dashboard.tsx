@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../store';
+import type { AppDispatch, RootState } from '../store';
 import { fetchProducts } from '../store/slices/productSlice';
 import { ShoppingBag, Star, Tag } from 'lucide-react';
 
